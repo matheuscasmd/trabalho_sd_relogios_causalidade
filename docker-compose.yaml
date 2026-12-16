@@ -1,0 +1,27 @@
+services:
+  p1:
+    build: .
+    container_name: proc_p1
+    environment:
+      PROC_ID: "0"
+      PROC_NAME: "P1"
+      N_PROCS: "3"
+      PEERS: "http://p2:8000,http://p3:8000"
+
+  p2:
+    build: .
+    container_name: proc_p2
+    environment:
+      PROC_ID: "1"
+      PROC_NAME: "P2"
+      N_PROCS: "3"
+      PEERS: "http://p1:8000,http://p3:8000"
+
+  p3:
+    build: .
+    container_name: proc_p3
+    environment:
+      PROC_ID: "2"
+      PROC_NAME: "P3"
+      N_PROCS: "3"
+      PEERS: "http://p1:8000,http://p2:8000"
